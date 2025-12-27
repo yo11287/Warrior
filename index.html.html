@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warrior Skillz™ Movement – Licentie & Selectie</title>
+  <style>
+    :root{
+      --bg:#0d0d0f; --card:#151518; --gold:#f2c94c; --text:#fff; --muted:#b3b3b3; --line:#2a2a30;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+    a{color:var(--gold);text-decoration:none}
+    .container{width:100%;max-width:1100px;margin:0 auto;padding:20px}
+
+    /* HERO */
+    .hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:url('https://drive.google.com/uc?id=1jmwb7hNjosO1uCRgD1KC0AEIBNxIkykS') center/cover no-repeat;filter:brightness(.55)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.65),rgba(13,13,15,.35),rgba(13,13,15,.85))}
+    .hero-inner{position:relative;padding:64px 20px;text-align:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(21,21,24,.85);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted)}
+    .kicker{color:var(--gold);letter-spacing:.08em;font-weight:800;text-transform:uppercase;font-size:12px;margin-top:10px}
+    h1{font-size:clamp(34px,5vw,56px);margin:10px 0 10px;line-height:1.1}
+    .subtitle{color:var(--muted);font-size:18px;max-width:900px;margin:0 auto}
+    .cta-row{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .btn{display:inline-block;padding:14px 20px;border-radius:12px;font-weight:900}
+    .btn-primary{background:var(--gold);color:#111}
+    .btn-ghost{border:1px solid #3a3a3f;color:var(--text)}
+    .pill{display:inline-block;background:#1c1c20;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:13px}
+
+    /* SECTIONS */
+    .section{padding:42px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+    h2{font-size:clamp(24px,3.1vw,34px);margin:0 0 14px}
+    h3{font-size:20px;margin:22px 0 8px}
+    .grid{display:grid;gap:16px}
+    @media(min-width:720px){.grid.cols-2{grid-template-columns:1fr 1fr}.grid.cols-3{grid-template-columns:repeat(3,1fr)}.grid.cols-4{grid-template-columns:repeat(4,1fr)}}
+    .list{margin:10px 0;padding-left:18px}
+    .list li{margin:6px 0}
+    .feature{background:#151519;border:1px solid var(--line);border-radius:14px;padding:18px}
+    .highlight{background:rgba(242,201,76,.10);border:1px solid rgba(242,201,76,.28);padding:12px 14px;border-radius:12px}
+    .note{color:var(--muted);font-size:14px}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);margin:18px 0}
+
+    /* IMAGES */
+    .img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+    .hero-fallback{display:block;max-width:980px;width:100%;margin:18px auto 0;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+    .hero-fallback img{display:block;width:100%;height:auto}
+
+    /* VIDEO */
+    .video{position:relative;width:100%;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0b0d}
+    .video-link{display:block;position:relative;text-decoration:none;color:inherit}
+    .video-thumb{display:block;width:100%;height:auto;filter:brightness(.78)}
+    .video-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.55))}
+    .play-btn{display:inline-flex;align-items:center;gap:10px;background:rgba(21,21,24,.88);border:1px solid var(--line);padding:12px 14px;border-radius:999px;font-weight:900}
+    .play-dot{width:34px;height:34px;border-radius:999px;background:var(--gold);color:#111;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+    .video-meta{padding:14px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+    /* TABLE */
+    .pricing{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:var(--muted);font-weight:800}
+    .price{font-weight:900;color:var(--gold)}
+
+    /* FORM */
+    label{display:block;margin:10px 0 6px;color:var(--muted);font-size:13px;font-weight:800}
+    input,textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid var(--line);background:#101012;color:#fff;outline:none}
+    textarea{min-height:110px;resize:vertical}
+
+    .footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 20px 40px;border-top:1px solid var(--line)}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="badge">🥋 Warrior Skillz™ · Licentie & Selectie · Founding Pilot</div>
+      <div class="kicker">Word onderdeel van de Warrior Skillz™ Movement</div>
+      <h1>Samen maken we <span style="color:var(--gold)">1 miljoen kinderen</span> fysiek, mentaal en sociaal sterker</h1>
+      <p class="subtitle">In de dojo, op school én thuis. Een complete, pedagogische licentie met <strong>LIVE opleiding</strong>, <strong>Life Skillz™</strong>, een bewezen <strong>retentiemodel</strong> en een schaalbaar <strong>groeisysteem</strong> voor clubs die écht impact willen maken.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#selection">✅ Meld je aan voor de selectie</a>
+        <a class="btn btn-ghost" href="#offer">Bekijk het complete aanbod</a>
+      </div>
+      <p style="margin-top:14px;" class="note">Minimaal 3 jaar commitment · Kwaliteit boven snelheid · Slechts een beperkt aantal partners</p>
+      <div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <span class="pill">LIVE opleiding op locatie</span>
+        <span class="pill">20 jaar doorontwikkeling</span>
+        <span class="pill">Weerbaarheidsdiploma A missie</span>
+      </div>
+
+      <!-- Fallback hero image (for restrictive previews) -->
+      <div class="hero-fallback" aria-hidden="true">
+        <picture>
+          <source srcset="https://lh3.googleusercontent.com/d/1jmwb7hNjosO1uCRgD1KC0AEIBNxIkykS" />
+          <img class="img" src="https://drive.google.com/uc?id=1jmwb7hNjosO1uCRgD1KC0AEIBNxIkykS" alt="Youri Swart met zijn dochters in actie" referrerpolicy="no-referrer" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <!-- 10 VOORDELEN -->
+  <section class="section" id="offer">
+    <div class="container">
+      <div class="card">
+        <h2>10 voordelen van het Warrior Skillz™ licentiemodel</h2>
+        <p class="note" style="max-width:920px;">Wat Warrior Skillz™ uniek maakt: <strong>wij verbinden zorg aan sport</strong>. Het programma slaat een brug tussen pedagogiek, jeugdzorg en fysieke training — waardoor kinderen niet alleen leren bewegen, maar ook leren omgaan met emoties, grenzen en sociale situaties.</p>
+        <div class="grid cols-2" style="margin-top:10px;">
+          <ul class="list">
+            <li>✔ Complete jaarprogramma’s per leeftijd (3–17)</li>
+            <li>✔ Retentiemodel met levels/bandensysteem + beloningen</li>
+            <li>✔ Life Skillz™ karakterontwikkeling (12 thema’s)</li>
+            <li>✔ Oudercommunicatie & huiswerk/boekjes geïntegreerd</li>
+            <li>✔ Bewezen launch- en groeisysteem</li>
+          </ul>
+          <ul class="list">
+            <li>✔ LIVE opleiding & certificering op onze locaties</li>
+            <li>✔ Kwaliteitsborging + (her)certificering</li>
+            <li>✔ Exclusiviteit per regio + landelijke lead-routing</li>
+            <li>✔ Vermelding als geregistreerde trainer/locatie</li>
+            <li>✔ Community, support en doorontwikkeling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PROGRAMMA'S -->
+  <section class="section" id="programs">
+    <div class="container">
+      <div class="card">
+        <div class="grid cols-2" style="align-items:center;">
+          <div>
+            <h2>De 4 programma’s (3–17 jaar)</h2>
+            <ul class="list">
+              <li>🐒 <strong>Warrior Monkeys</strong> (3–4 jaar)</li>
+              <li>🥷 <strong>Warrior Ninjas</strong> (5–6 jaar)</li>
+              <li>⚔️ <strong>Warrior Skillz</strong> (7–9 jaar)</li>
+              <li>🛡️ <strong>Warrior Teenz</strong> (10–17 jaar)</li>
+            </ul>
+            <p class="note">Elke leeftijd heeft een eigen ontwikkelfase en dus een eigen aanpak/coaching/lesopbouw. Daardoor weet je wat werkt, wat kinderen nodig hebben en wat je van ze mag verwachten — zonder ‘tussendoor-hacks’.</p>
+          </div>
+          <div>
+            <picture>
+              <source srcset="https://lh3.googleusercontent.com/d/1KAV1dQyRHhKmZBzy7haS_P3FIchmjgbb" />
+              <img class="img" src="https://drive.google.com/uc?id=1KAV1dQyRHhKmZBzy7haS_P3FIchmjgbb" alt="Warrior Skillz – zelfverdediging, zelfbeheersing en zelfvertrouwen" referrerpolicy="no-referrer" loading="lazy">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRAKTIJK + VIDEO -->
+  <section class="section" id="practice">
+    <div class="container">
+      <div class="card">
+        <div class="grid cols-2" style="align-items:center;">
+          <div>
+            <h2>Dit is Warrior Skillz™ in de praktijk</h2>
+            <p class="note">Een indruk van de energie, structuur en pedagogische aanpak achter Warrior Skillz™. Dit is wat je in jouw regio kunt neerzetten — veilig, strak geleid en mega motiverend.</p>
+            <ul class="list">
+              <li>✔ Schaalbaar: van 1 groep tot honderden kinderen</li>
+              <li>✔ Bewijst: structuur + veiligheid + fun gaan samen</li>
+              <li>✔ Ouders en scholen zien direct impact en professionaliteit</li>
+            </ul>
+          </div>
+          <div class="video" aria-label="Video preview">
+            <a class="video-link" href="https://youtu.be/YJV5zmSlC5U" target="_blank" rel="noopener">
+              <img class="video-thumb" src="https://img.youtube.com/vi/YJV5zmSlC5U/maxresdefault.jpg" alt="Unleash The Warrior Event – honderden kinderen trainen" loading="lazy">
+              <div class="video-overlay" aria-hidden="true">
+                <span class="play-btn"><span class="play-dot">▶</span> Bekijk het Unleash The Warrior Event</span>
+              </div>
+            </a>
+            <div class="video-meta">Klik opent de video op YouTube in een nieuw tabblad (zonder pop-ups).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="section" id="founders">
+    <div class="container">
+      <div class="grid cols-2">
+        <div class="card">
+          <picture>
+            <source srcset="https://lh3.googleusercontent.com/d/1RXuyE8XLkHPwxQAgZF4YR5BfjbuOKSiU" />
+            <img class="img" src="https://drive.google.com/uc?id=1RXuyE8XLkHPwxQAgZF4YR5BfjbuOKSiU" alt="Youri Swart" referrerpolicy="no-referrer" loading="lazy">
+          </picture>
+          <h3>Youri Swart</h3>
+          <p class="note"><strong>Founder | Mental coach | Zelfverdedigingsexpert</strong></p>
+          <p>Youri werkt sinds 2008 als specialist in fysieke en mentale weerbaarheid, conflicthantering en empowerment. Hij behoort tot één van de hoogst gegradeerde Wing Chun instructeurs ter wereld en is gecertificeerd bij Blauer Tactical (VS). Auteur van <em>The Black Belt Mindset</em>.</p>
+        </div>
+        <div class="card">
+          <picture>
+            <source srcset="https://lh3.googleusercontent.com/d/1Q02NRGp-vj-uNF7RdlgfPqLohQ9pjh1m" />
+            <img class="img" src="https://drive.google.com/uc?id=1Q02NRGp-vj-uNF7RdlgfPqLohQ9pjh1m" alt="Irene Swart-Bosboom" referrerpolicy="no-referrer" loading="lazy">
+          </picture>
+          <h3>Irene Swart-Bosboom</h3>
+          <p class="note"><strong>Pedagogisch expert | Adviseur</strong></p>
+          <p>Irene is specialist in kindgedrag en gedragsverandering. Master Orthopedagogiek (UvA). Werkzaam in de jeugdzorg en bewaakt de pedagogische kwaliteit van het Warrior Skillz™ lesprogramma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE OPLEIDING -->
+  <section class="section" id="live">
+    <div class="container">
+      <div class="card">
+        <h2>LIVE opleiding & certificering (op onze locaties)</h2>
+        <div class="grid cols-2" style="align-items:center;">
+          <div>
+            <p class="note">Je kijkt mee, traint mee en wordt ondergedompeld in het hart waar Warrior Skillz™ is ontstaan — op locaties waar we al bijna 20 jaar onderwijzen en doorontwikkelen.</p>
+            <ul class="list">
+              <li>✔ Meekijken, meetrainen, meecoachen in échte lessen</li>
+              <li>✔ Directe feedback op didactiek, pedagogiek en veiligheid</li>
+              <li>✔ Jaarlijkse hercertificering & kwaliteitsonderhoud</li>
+              <li>✔ Meerdere trainers per club mogelijk</li>
+            </ul>
+          </div>
+          <div>
+            <picture>
+              <source srcset="https://lh3.googleusercontent.com/d/1NGIiJfqE_9dGudLjVBZ2x5lZGtfWJN4f" />
+              <img class="img" src="https://drive.google.com/uc?id=1NGIiJfqE_9dGudLjVBZ2x5lZGtfWJN4f" alt="Opgeleide Warrior Skillz trainers tijdens LIVE opleiding" referrerpolicy="no-referrer" loading="lazy">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXCLUSIVITEIT -->
+  <section class="section" id="positioning">
+    <div class="container">
+      <div class="card">
+        <h2>Exclusiviteit & landelijke positionering</h2>
+        <div class="grid cols-3" style="margin-top:12px;">
+          <div class="feature"><h3 style="margin:0 0 6px;">📍 Exclusiviteit per X inwoners</h3><p class="note" style="margin:0;">Bescherming van jouw werkgebied zodat je gezond kunt bouwen zonder overlap.</p></div>
+          <div class="feature"><h3 style="margin:0 0 6px;">🌐 Geregistreerde trainer</h3><p class="note" style="margin:0;">Vermelding op onze landelijke website als officiële Warrior Skillz™ trainer/locatie.</p></div>
+          <div class="feature"><h3 style="margin:0 0 6px;">🎯 Lead-doorstroom</h3><p class="note" style="margin:0;">Leads uit landelijke campagnes worden doorgestuurd naar jouw club.</p></div>
+        </div>
+        <div class="divider"></div>
+        <picture>
+          <source srcset="https://lh3.googleusercontent.com/d/1WOEYVzSAKwNQ9y9ObzKymImlHyRog7Zf" />
+          <img class="img" src="https://drive.google.com/uc?id=1WOEYVzSAKwNQ9y9ObzKymImlHyRog7Zf" alt="Landelijke dekking Warrior Skillz in Nederland" referrerpolicy="no-referrer" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTIE -->
+  <section class="section" id="guarantee" style="background:#101012;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="card highlight">
+        <h2>🧱 Warrior Glass-Holder Garantie™</h2>
+        <div class="grid cols-2" style="align-items:center;">
+          <div>
+            <p><strong>Als je het stappenplan volgt</strong> en je draait de launch + retentie-systemen zoals voorgeschreven, dan gaan we voor structurele groei. Zie je binnen 12 maanden geen beweging richting <strong>€100.000 extra omzet</strong>? Dan werken we persoonlijk door tot je het wél haalt.</p>
+            <p class="note">(Werkt alleen als je de systemen uitvoert: training, marketing, ouderflow en kwaliteitsborging.)</p>
+          </div>
+          <div>
+            <figure style="margin:0">
+              <picture>
+                <source srcset="https://lh3.googleusercontent.com/d/1DEKsZkRlt0aq5zhwP60J_OYay9EpNI9Y" />
+                <img class="img" src="https://drive.google.com/uc?id=1DEKsZkRlt0aq5zhwP60J_OYay9EpNI9Y" alt="Youri Swart als zelfverdedigingsexpert bij Editie NL (RTL4)" referrerpolicy="no-referrer" loading="lazy">
+              </picture>
+              <figcaption class="note" style="margin-top:8px;text-align:center;">Media &amp; autoriteit: Youri Swart is o.a. te zien geweest als zelfverdedigingsexpert bij <strong>Editie NL (RTL4)</strong>. Deze zichtbaarheid versterkt ook jouw lokale positionering.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTERING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="card">
+        <h2>Investering</h2>
+        <div class="pricing">
+          <table role="table" aria-label="Prijzen">
+            <thead>
+              <tr><th>Onderdeel</th><th>Omschrijving</th><th>Bedrag</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Inleg / Onboarding</strong></td>
+                <td>Licentie-setup, LIVE opleiding & certificering, portal, materialen & launch blueprint</td>
+                <td class="price">€2.495 éénmalig</td>
+              </tr>
+              <tr>
+                <td><strong>Maandelijkse licentie</strong></td>
+                <td>Merkgebruik, updates, support, community, kwaliteitsborging, lead‑routing</td>
+                <td class="price">€295 p/m</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px;"><strong>Commitment:</strong> minimaal <strong>3 jaar</strong>. We bouwen liever met een paar gedreven clubs dan met hoppers.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#selection">✅ Meld je aan voor de selectie</a>
+          <a class="btn btn-ghost" href="#who">Met wie we werken</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEL/NIET -->
+  <section class="section" id="who">
+    <div class="container">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Wat we wél willen</h2>
+          <ul class="list">
+            <li>Clubs die bijdragen aan de nieuwe generatie</li>
+            <li>Groepsleszaal minimaal <strong>90 m²</strong></li>
+            <li>Bereidheid om te investeren in nieuw en bijzonder aanbod</li>
+            <li>Investeren in opleiding, certificering én kwaliteitsonderhoud</li>
+            <li>Aansluiten bij de missie: 1 miljoen kinderen mentaal en fysiek sterker</li>
+            <li>Langdurige inzet: liever een paar gedreven clubs dan hoppers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Wat we níet willen</h2>
+          <ul class="list">
+            <li>Alleen geld willen verdienen zonder impact</li>
+            <li>Geen focus op veiligheid, pedagogiek en structuur</li>
+            <li>Geen bereidheid om te investeren in trainerskwaliteit</li>
+            <li>Clubs die steeds wisselen van ‘nieuw programma’</li>
+            <li>‘Snelle winst’ mentaliteit (geen lange adem)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTIE -->
+  <section class="section" id="selection" style="background:#101012;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="card">
+        <h2>Meld je aan voor de selectieprocedure</h2>
+        <p class="note">Na het invullen nemen we contact op. Je hoort of je doorgaat naar de volgende stap (kennismaking & intake). We selecteren op missie‑fit, capaciteit en kwaliteitscommitment.</p>
+
+        <div class="grid cols-2" style="margin-top:10px;">
+          <div><label>Voornaam</label><input placeholder="Voornaam" required></div>
+          <div><label>Achternaam</label><input placeholder="Achternaam" required></div>
+          <div><label>Naam bedrijf</label><input placeholder="Naam bedrijf / organisatie" required></div>
+          <div><label>Locatie bedrijf</label><input placeholder="Plaats" required></div>
+          <div><label>Telefoon</label><input placeholder="06-..." required></div>
+          <div><label>E-mail</label><input type="email" placeholder="naam@bedrijf.nl" required></div>
+          <div><label>Website (optioneel)</label><input placeholder="https://"></div>
+          <div><label>Grootte groepsleszaal (m²)</label><input placeholder="Bijv. 120"></div>
+        </div>
+
+        <div class="divider"></div>
+        <h3>De selectievragen (krachtig & eerlijk)</h3>
+        <label>1) Waarom wil je partner worden van Warrior Skillz™?</label>
+        <textarea placeholder="Jouw motivatie…" required></textarea>
+
+        <label>2) Hoe draag jij nu bij aan jeugdontwikkeling in jouw club/omgeving?</label>
+        <textarea placeholder="Voorbeelden, resultaten, initiatieven…"></textarea>
+
+        <label>3) Hoe borg jij kwaliteit van trainers (opleiding, begeleiding, feedback)?</label>
+        <textarea placeholder="Structuur, standaarden, coaching…" required></textarea>
+
+        <label>4) Ben je bereid minimaal 3 jaar te committen? Waarom wel/niet?</label>
+        <textarea placeholder="Commitment en visie…" required></textarea>
+
+        <label>5) Wat wil je binnen 12 maanden bereiken (leden, impact, samenwerkingen)?</label>
+        <textarea placeholder="Doelen…"></textarea>
+
+        <div class="cta-row" style="justify-content:flex-start;">
+          <a class="btn btn-primary" href="mailto:info@warrioracademy.nl?subject=Aanmelding%20selectie%20Warrior%20Skillz%20Licentie">📩 Verstuur via e-mail</a>
+          <span class="note" style="align-self:center;">(Of laat dit formulier door je webbouwer koppelen aan jouw CRM.)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="card" style="text-align:center;">
+        <h2>Klaar om jouw regio te claimen?</h2>
+        <p class="note">Sluit je aan bij de Warrior Skillz™ Movement en bouw een jeugdprogramma dat ouders vertrouwen, scholen waarderen en kinderen voor het leven sterker maakt.</p>
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="#selection">✅ Start de selectieprocedure</a>
+          <a class="btn btn-ghost" href="mailto:info@warrioracademy.nl?subject=Vraag%20over%20Warrior%20Skillz%20Licentie">💬 Stel een vraag</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Warrior Academy • Slufterplantsoen 10, 1316KX Almere • KvK 50630369 • info@warrioracademy.nl
+  </footer>
+
+</body>
+</html>
